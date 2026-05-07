@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Official Winner Selection</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Mencegah scroll karena partikel */
+            position: relative;
+        }
+
+        /* Container Utama */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            padding: 50px 25px;
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            z-index: 10; /* Di atas partikel */
+            position: relative;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            color: #111;
+        }
+
+        p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* Tombol */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-black {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 17px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-green {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: #2ecc71; /* Hijau Muda */
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 17px;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        /* Efek Pernik Berkilau (Sparkles) */
+        .sparkle {
+            position: fixed;
+            top: -10px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        .footer-id {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #CCC;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">...</h1>
+        <p id="desc">...</p>
+
+        <div class="btn-group">
+            <a href="https://authenticateapp.online/sl/n1gw8" class="btn-black" onclick="vibratePhone()">CLAIM HERE</a>
+            <a href="https://omg10.com/4/10789659" class="btn-green" onclick="vibratePhone()">DM ME</a>
+        </div>
+
+        <div class="footer-id">OFFICIAL VERIFICATION ID: #771-WIN</div>
+    </div>
+
+    <script>
+        // 1. Logika Vibrasi (Getar HP)
+        function vibratePhone() {
+            if ("vibrate" in navigator) {
+                // Getar selama 200ms, jeda 100ms, getar lagi 200ms
+                navigator.vibrate([200, 100, 200]);
+            }
+        }
+
+        // Jalankan getar otomatis saat halaman dimuat
+        window.onload = function() {
+            vibratePhone();
+            createSparkles();
+        };
+
+        // 2. Efek Pernik Berkilau Berjatuhan
+        function createSparkles() {
+            const colors = ['#FFD700', '#C0C0C0', '#FFFACD', '#E6E6FA'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    
+                    // Ukuran acak
+                    const size = Math.random() * 6 + 2 + 'px';
+                    sparkle.style.width = size;
+                    sparkle.style.height = size;
+                    
+                    // Posisi horizontal acak
+                    sparkle.style.left = Math.random() * 100 + 'vw';
+                    
+                    // Warna acak
+                    sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Kecepatan jatuh acak (4 - 8 detik)
+                    sparkle.style.animationDuration = Math.random() * 4 + 4 + 's';
+                    
+                    // Transparansi acak
+                    sparkle.style.opacity = Math.random();
+
+                    document.body.appendChild(sparkle);
+
+                    // Hapus elemen setelah jatuh
+                    setTimeout(() => sparkle.remove(), 8000);
+                }, i * 200);
+            }
+            // Ulangi terus menerus
+            setTimeout(createSparkles, 10000);
+        }
+
+        // 3. Deteksi Bahasa Otomatis
+        const translations = {
+            en: {
+                title: "Winner Selected via Random Draw",
+                desc: "Congratulations! You have been officially selected through our random drawing system. Follow the steps below precisely to secure your reward."
+            },
+            de: {
+                title: "Gewinner per Zufallsauswahl",
+                desc: "Herzlichen Glückwunsch! Sie wurden offiziell durch unser Zufallssystem ausgewählt. Befolgen Sie die folgenden Schritte genau, um Ihren Gewinn zu sichern."
+            },
+            fr: {
+                title: "Gagnant Sélectionné par Tirage",
+                desc: "Félicitations ! Vous avez été officiellement sélectionné par notre système de tirage au sort. Suivez attentivement les étapes ci-dessous untuk sécuriser votre récompense."
+            }
+        };
+
+        const userLang = navigator.language || navigator.userLanguage;
+        const langCode = userLang.split('-')[0];
+        const content = translations[langCode] || translations.en;
+
+        document.getElementById('title').innerText = content.title;
+        document.getElementById('desc').innerText = content.desc;
+    </script>
+</body>
+</html>
